@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Gestão de Frota</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="brand">Gestão de Frota</div>
+      <div id="notifications-badge" class="notification-badge" style="display:none" title="Revisões pendentes"></div>
+      <button class="theme-btn theme-toggle-btn" id="theme-toggle-btn" aria-label="Alternar tema" title="Alternar tema">🌙</button>
+      <div id="user-area"></div>
+    </header>
+
+    <nav id="menu" class="menu">
+      <button data-page="dashboard">Home</button>
+      <button data-page="vehicles">Veículos</button>
+  <button data-page="users">Usuários</button>
+      <button data-page="add-vehicle">Cadastrar Veículo</button>
+      <button data-page="add-user">Cadastrar Usuários</button>
+      <button data-page="checklist">Checklist</button>
+  <button data-page="vizualizador">Vizualizador</button>
+      <button data-page="audit-trail">Histórico</button>
+      
+    </nav>
+
+    <main id="main" class="main">
+      <!-- Pages are rendered here -->
+    </main>
+
+    <footer class="footer">&copy; Jaupavi - Gestão de Frota</footer>
+  </div>
+  <div id="toasts" class="toasts" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Login modal / screen -->
+  <div id="login-modal" class="modal">
+    <div class="modal-content" style="position:relative">
+      <button class="theme-btn theme-toggle-btn" aria-label="Alternar tema" title="Alternar tema" style="position:absolute;top:10px;right:10px">🌙</button>
+      <h2>Entrar</h2>
+      <form id="login-form">
+        <label>Usuário<input type="text" id="login-username" required></label>
+        <label>Senha<input type="password" id="login-password" required></label>
+        <div class="actions">
+          <button type="submit" class="btn" style="text-align:center;display:block;margin:auto">Entrar</button>
+        </div>
+        
+      </form>
+    </div>
+  </div>
+
+  <script src="db.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="chart-helper.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
